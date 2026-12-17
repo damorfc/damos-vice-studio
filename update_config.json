@@ -1,0 +1,5 @@
+{
+  "manifestUrl": "https://api.github.com/repos/damorfc/damos-game-save-editor/releases/latest",
+  "autoUpdateOnStartup": true,
+  "channel": "stable"
+}

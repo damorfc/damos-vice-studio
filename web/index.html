@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b1420" />
+  <title>Damo's Game Save Editor — Xbox GTA VI</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css?edition=expanded200" />
+<link rel="stylesheet" href="/studio.css?v=vice301">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/favicon.svg" alt="VI" class="brand-logo" />
+      <div>
+        <h1>Damo's Game Save Editor</h1>
+        <p class="subtitle">VICE CITY  /  STUDIO 03</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="update-pill" class="pill pill-tag" style="cursor:pointer;" title="Click to check for live updates">v3.0.1</span>
+      <span id="mobile-url-pill" class="pill pill-tag" hidden style="cursor:pointer;" title="Tap to copy phone browser URL"></span>
+      <span id="key-pill" class="pill pill-warn">Keys: Not Loaded</span>
+      <button id="btn-super-boost" class="btn btn-boost" disabled>⚡ Max Everything Boost</button>
+      <button id="btn-goto-send" class="btn btn-primary" disabled>🚀 Save &amp; Send</button>
+      <button id="btn-export" class="btn btn-secondary" disabled>Export Save</button>
+      <button id="btn-cloud-logout" class="btn btn-secondary">Log Out / Disconnect Xbox</button>
+      <button id="btn-quit" class="btn btn-ghost">Quit</button>
+    </div>
+  </header>
+
+  <button id="nav-toggle" class="btn btn-secondary" aria-controls="side-tools" aria-expanded="false">Browse tools</button><div class="layout">
+    <aside class="sidebar" id="side-tools">
+      <div class="sidebar-section">
+        <label class="filter-nav"><input id="nav-search" type="search" aria-label="Filter tools" placeholder="Find a tool…"></label><nav class="nav-list" aria-label="Editor"><div class="sidebar-title">Workspace</div>
+<button class="nav-item active" data-tab="dashboard"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Command Centre</button>
+<button class="nav-item" data-tab="connect"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Xbox Cloud Saves</button>
+<button class="nav-item" data-tab="backups"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Save Recovery</button>
+<button class="nav-item" data-tab="saveandSend"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.5V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-1.5"/><path d="M2 13h10"/><path d="m5 10-3 3 3 3"/></svg>Save &amp; Send</button>
+<div class="sidebar-title">Studios</div>
+<button class="nav-item" data-tab="garage"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>Midnight Customs</button>
+<button class="nav-item" data-tab="ammo"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>Ammu-Nation Studio</button>
+<button class="nav-item" data-tab="skills"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Character Studio</button>
+<button class="nav-item" data-tab="outfits"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Outfit Manager</button>
+<button class="nav-item" data-tab="map"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Collectibles Tracker</button>
+<div class="sidebar-title">Story</div>
+<button class="nav-item" data-tab="money"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>BuckMe Money</button>
+<button class="nav-item" data-tab="missions"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>Missions &amp; %</button>
+<button class="nav-item" data-tab="world"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>World Control</button>
+<button class="nav-item" data-tab="stats"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Stats</button>
+<button class="nav-item" data-tab="properties"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Property Manager</button>
+<button class="nav-item" data-tab="progress"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></svg>Achievements &amp; Progress</button>
+<div class="sidebar-title">Tools</div>
+<button class="nav-item" data-tab="diagnostics"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Advanced Diagnostics</button>
+<button class="nav-item" data-tab="browser"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>Save Data</button>
+<button class="nav-item" data-tab="profiles"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></svg>Save Profiles &amp; Presets</button>
+<button class="nav-item" data-tab="activity"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></svg>Activity Log</button>
+<button class="nav-item" data-tab="lab"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg>Experimental Lab</button>
+<button class="nav-item" data-tab="premium" id="nav-premium"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg><span>Premium Lab</span> <span id="premium-lock-badge" style="margin-left:auto;">🔒</span></button>
+<button class="nav-item" data-tab="settings"><svg aria-hidden="true" class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>Settings &amp; Help</button>
+</nav><small id="no-tools" hidden>No matching tools</small>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Loaded Saves</div>
+        <div id="slot-list" class="slot-list">
+          <div class="muted small">No saves loaded yet.</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="toast" class="toast hidden"></div>
+      <div id="active-save-banner" class="save-progress-banner hidden"></div>
+
+      <!-- CONNECT & IMPORT TAB -->
+      <section id="tab-connect" class="tab-panel">
+        <div class="vice-hero"><div class="hero-copy"><span class="eyebrow">LEONIDA / STORY MODE</span><h2>Your city.<br><span>Your story.</span></h2><p>Manage your Xbox saves and make the story yours.</p></div><div class="hero-mark" aria-hidden="true">VI</div></div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="eyebrow">01 / CLOUD WORKSPACE</div><h3>Xbox Cloud Saves <span class="edition-label">READ ONLY</span></h3>
+          <p class="muted">Strictly locked to Grand Theft Auto VI (Title ID <code>2035456122</code> / SCID <code>00000000-0000-0000-0000-00007952987a</code>).</p>
+          <p class="muted">Experimental read-only test. Sign into the Xbox app, close GTA VI, then connect. A verified local backup is downloaded. No cloud writes are enabled.</p>
+          <div role="note" aria-label="Xbox connection instructions" style="margin:16px 0;padding:14px 16px;border:1px solid #a65d8b;border-left:4px solid #df6396;border-radius:12px;background:rgba(223,99,150,.08);line-height:1.6;">
+            <strong>How to connect to Xbox</strong>
+            <ol style="margin:8px 0 0;padding-left:22px;">
+              <li>Press <strong>Connect to Xbox &amp; Download Saves</strong>.</li>
+              <li>Please wait <strong>10 seconds</strong>.</li>
+              <li>Then press <strong>Open Xbox App</strong>. Your saves should appear below once the connection completes.</li>
+            </ol>
+          </div>
+          <div class="row-actions">
+            <button id="btn-cloud-list" class="btn btn-primary">Connect to Xbox &amp; Download Saves</button>
+            <button id="btn-cloud-upload" class="btn btn-primary" disabled>Upload Active Slot to Xbox Cloud</button>
+          </div>
+          <button id="btn-open-xbox" class="btn btn-secondary mt">Open Xbox App</button>
+          <div id="cloud-slots" class="cloud-slots"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Encryption Key File (Auto-Loaded)</h3>
+            <p class="muted">Automatically downloaded &amp; verified on startup for encrypted Xbox ASAV saves (<code>Save Game Data</code>). Use the buttons below only if you are offline or want to load a custom key file manually.</p>
+            <div class="row-actions">
+              <button id="btn-fetch-key" class="btn btn-boost">⬇ Auto-Download &amp; Verify Key File</button>
+              <a class="btn btn-secondary" href="https://raw.githubusercontent.com/alfizari/GTA-6-Save-decrypt/ea3b8f4b83cd50c49c253016258994c5e912d7a9/gta6_save_tool.py" target="_blank" rel="noopener">Open File on GitHub</a>
+            </div>
+            <div class="mt">
+              <input type="file" id="key-file-input" />
+              <div class="row-actions">
+                <button id="btn-upload-key" class="btn btn-primary">Load Selected Key File</button>
+              </div>
+            </div>
+            <details class="mt small muted">
+              <summary style="cursor:pointer; color:#93c5fd; font-weight:600;">How to get the key file (step-by-step)</summary>
+              <ol style="margin:8px 0 0; padding-left:18px; line-height:1.55;">
+                <li><strong>Fastest way:</strong> Click <strong>⬇ Auto-Download &amp; Verify Key File</strong> above. The editor fetches the pinned <code>gta6_save_tool.py</code> from GitHub, verifies its SHA-256 checksum &amp; key fingerprint, and saves it locally.</li>
+                <li><strong>Manual way (if your network blocks auto-download):</strong> Click <strong>Open File on GitHub</strong> above, press <code>Ctrl+S</code> in your browser to save <code>gta6_save_tool.py</code>, then pick it with <strong>Choose File</strong> and click <strong>Load Selected Key File</strong>.</li>
+                <li>Once loaded, the top pill switches to <code>Keys: Loaded</code> and stays remembered for future sessions.</li>
+              </ol>
+            </details>
+          </div>
+
+          <div class="card">
+            <h3>2. Import Save File or Try Demo</h3>
+            <p class="muted">Import an Xbox Connected Storage <code>.zip</code> or <code>.rar</code> archive, an encrypted <code>ASAV</code> file, or a decrypted <code>JSAV</code> binary. An immutable SHA-256 original backup is created automatically.</p>
+            <input type="file" id="save-file-input" accept=".zip,.rar,.sav,.jsav,.asav" />
+            <div class="row-actions">
+              <button id="btn-import-save" class="btn btn-primary">Import Save</button>
+              <button id="btn-load-demo" class="btn btn-secondary">Load Sample Save</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <div>
+              <h3>🔄 Live Auto-Updates</h3>
+              <p class="muted small" style="margin:0;">Automatically downloads and installs new features whenever you publish a new release (keeps all saves, backups, keys, and VIP codes safe).</p>
+            </div>
+            <span id="upd-status-badge" class="pill pill-tag">v3.0.1</span>
+          </div>
+          <label>Update Feed URL (GitHub Releases API or <code>version.json</code> URL)
+            <input id="upd-manifest-url" type="url" placeholder="https://api.github.com/repos/YOUR_NAME/damos-save-editor/releases/latest" />
+          </label>
+          <label class="inline-check">
+            <input type="checkbox" id="upd-auto-startup" checked />
+            Automatically download &amp; install new updates whenever the program starts
+          </label>
+          <div class="row-actions">
+            <button id="btn-upd-save" class="btn btn-secondary">Save Update Feed</button>
+            <button id="btn-upd-check" class="btn btn-primary">🔍 Check for Updates</button>
+            <button id="btn-upd-install" class="btn btn-boost hidden">⬆ Install Update Now</button>
+          </div>
+          <div id="upd-result" class="muted small mt"></div>
+        </div>
+      </section>
+
+      <!-- PREMIUM LAB TAB -->
+      <section id="tab-premium" class="tab-panel">
+        <div class="card premium-hero" style="margin-bottom:16px;">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <div>
+              <span class="pill pill-gold">EXPERIMENTAL VIP MODS</span>
+              <h2 style="margin:6px 0 4px;">👑 Damo's Premium Lab</h2>
+              <p class="muted small" style="margin:0;">Experimental character model swaps, car-to-object prop swaps, VIP overdrive, and batch mods. An automatic SHA-256 backup is created before every change.</p>
+            </div>
+            <div class="row-actions" style="margin:0;">
+              <span id="prem-timer-pill" class="pill pill-gold">⏱ 24h Timer</span>
+              <button id="btn-prem-overdrive" class="btn btn-gold">👑 Apply VIP Overdrive</button>
+              <button id="btn-prem-lock" class="btn btn-ghost">🔒 Lock</button>
+            </div>
+          </div>
+          <div id="prem-active-badges" class="row-actions small"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card premium-card">
+            <h3>🎭 Modded Character — Swap to Anyone</h3>
+            <p class="muted small">Swap Lucia or Jason to any preset NPC/costume or paste a custom <code>0x...</code> ped/model hash.</p>
+            <label>Target Character
+              <select id="prem-char-who">
+                <option value="lucia">Lucia</option>
+                <option value="jason">Jason</option>
+              </select>
+            </label>
+            <label>Search Characters &amp; Strangers/Freaks NPCs
+              <input id="prem-char-search" type="search" placeholder="Search Red Hulk, Kirk, Papa Audacity, SWAT, Mandy..." />
+            </label>
+            <label>Character / NPC Preset
+              <select id="prem-char-preset"></select>
+            </label>
+            <label>Custom Model Hash (optional override)
+              <input id="prem-char-hash" type="text" placeholder="0x5a91c301" />
+            </label>
+            <div class="row-actions">
+              <button id="btn-prem-char-apply" class="btn btn-gold">Apply Character Swap</button>
+              <button id="btn-prem-char-restore" class="btn btn-danger">Restore Original Model</button>
+            </div>
+          </div>
+
+          <div class="card premium-card">
+            <h3>🛸 Modded Garage — Replace Cars with Game Objects</h3>
+            <p class="muted small">Replace any garage slot with wild game objects &amp; props (UFO, Giant Flamingo, Hotdog Cart, Dumpster, etc.) or a custom <code>0x...</code> prop hash.</p>
+            <label>Garage Vehicle Slot
+              <select id="prem-obj-slot">
+                <option value="0">Garage Slot #1</option>
+                <option value="1">Garage Slot #2</option>
+                <option value="2">Garage Slot #3</option>
+                <option value="3">Garage Slot #4</option>
+                <option value="4">Garage Slot #5</option>
+                <option value="5">Garage Slot #6</option>
+                <option value="6">Garage Slot #7</option>
+                <option value="7">Garage Slot #8</option>
+                <option value="8">Garage Slot #9</option>
+                <option value="9">Garage Slot #10</option>
+              </select>
+            </label>
+            <label>Game Object / Prop Preset
+              <select id="prem-obj-preset"></select>
+            </label>
+            <label>Custom Prop Hash (optional override)
+              <input id="prem-obj-hash" type="text" placeholder="0x44f01901" />
+            </label>
+            <div class="row-actions">
+              <button id="btn-prem-obj-apply" class="btn btn-gold">Replace Car with Object</button>
+              <button id="btn-prem-obj-clear" class="btn btn-secondary">Clear Object Swaps</button>
+            </div>
+            <div id="prem-obj-list" class="section-list mt small"></div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt">
+          <div class="card premium-card">
+            <h3>🎨 Batch License Plate Stamper</h3>
+            <p class="muted small">Stamp one custom VIP plate &amp; style across every vehicle in your garage and strip all trackers in 1 click.</p>
+            <div class="grid-2">
+              <label>Plate Text (1-8 chars)
+                <input id="prem-plate-text" type="text" maxlength="8" value="DAMO VIP" />
+              </label>
+              <label>Plate Style
+                <select id="prem-plate-style">
+                  <option value="Gold VIP">Gold VIP</option>
+                  <option value="Midnight Black">Midnight Black</option>
+                  <option value="Vice Beach Sunset">Vice Beach Sunset</option>
+                  <option value="Vice-Dale Police">Vice-Dale Police</option>
+                  <option value="Leonida Standard">Leonida Standard</option>
+                </select>
+              </label>
+            </div>
+            <button id="btn-prem-plate-stamp" class="btn btn-primary">Stamp All Garage Plates</button>
+          </div>
+
+          <div class="card premium-card">
+            <h3>⚡ Custom Super Ammo &amp; Overclock</h3>
+            <p class="muted small">Pick a custom reserve ammo level for VIP Overdrive (applied alongside <code>999,999,999 HP</code>, Full Armour, and Max Money).</p>
+            <label>VIP Reserve Ammo Count
+              <input id="prem-super-ammo" type="number" min="100" max="2147483647" value="999999" />
+            </label>
+            <button id="btn-prem-overdrive-custom" class="btn btn-gold">⚡ Launch Custom VIP Overdrive</button>
+          </div>
+        </div>
+
+        <div class="card premium-card mt">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <div>
+              <h3>🎒 VIP All-Unlocks &amp; Unlimited Zombix / Adrenaline</h3>
+              <p class="muted small" style="margin:0;">Unlock every gun attachment, every clothing item &amp; outfit, every game item, and set Zombix &amp; Adrenaline to <code>999,999,999</code> (unlimited).</p>
+            </div>
+            <button id="btn-prem-unlock-everything" class="btn btn-gold">👑 Unlock Everything + Unlimited Zombix &amp; Adrenaline</button>
+          </div>
+          <div id="prem-unlock-status" class="row-actions small" style="margin-bottom:10px;"></div>
+          <div class="row-actions" style="flex-wrap:wrap;">
+            <button id="btn-prem-attachments" class="btn btn-primary">🔫 Unlock All Gun Attachments</button>
+            <button id="btn-prem-clothes" class="btn btn-primary">👕 Unlock All Clothes &amp; Outfits</button>
+            <button id="btn-prem-all-items" class="btn btn-primary">🎒 Unlock Every Item in Game</button>
+            <button id="btn-prem-zombix" class="btn btn-gold">🧟 Unlimited Zombix (999,999,999)</button>
+            <button id="btn-prem-adrenaline" class="btn btn-gold">💉 Unlimited Adrenaline (999,999,999)</button>
+          </div>
+        </div>
+
+        <div class="card premium-card mt">
+          <div class="panel-header" style="margin-bottom:8px;">
+            <div>
+              <h3>📍 VIP Teleport (Leonida &amp; Vice City)</h3>
+              <p class="muted small" style="margin:0;">Updates your real player coordinates in both <code>Player Ped</code> and <code>Script Initial Spawn</code> so you spawn right at the target location on load.</p>
+            </div>
+            <span id="prem-tp-current" class="pill pill-tag">Current: --</span>
+          </div>
+          <label>Pick a Leonida / Vice City Location Preset
+            <select id="prem-tp-preset"></select>
+          </label>
+          <div class="grid-3">
+            <label>X Coordinate
+              <input id="prem-tp-x" type="number" step="0.01" placeholder="-1027.20" />
+            </label>
+            <label>Y Coordinate
+              <input id="prem-tp-y" type="number" step="0.01" placeholder="-204.46" />
+            </label>
+            <label>Z Height
+              <input id="prem-tp-z" type="number" step="0.01" placeholder="2.97" />
+            </label>
+          </div>
+          <div class="row-actions">
+            <button id="btn-prem-tp-apply" class="btn btn-gold">📍 Teleport Save to Location</button>
+            <button id="btn-prem-tp-skydrop" class="btn btn-secondary">🪂 Sky Drop (+300m Z)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MISSIONS & PROGRESS TAB -->
+      <section id="tab-missions" class="tab-panel">
+        <h2>Mission Selector &amp; Completion %</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Set Save Mission &amp; Completion %</h3>
+            <p class="muted small">Updates the mission name and completion percentage written into your Xbox ASAV container header and Save Game Header on export.</p>
+            <label>Search Story Missions
+              <input id="ms-search-input" type="search" placeholder="Search mission or chapter (e.g. Cartel, Watch It, Chapter 4)..." />
+            </label>
+            <label>Pick a Story Mission (auto-sets matching %)
+              <select id="ms-preset-select"></select>
+            </label>
+            <label>Mission Name (editable)
+              <input id="ms-name-input" type="text" maxlength="100" placeholder="e.g. Watch It" />
+            </label>
+            <label>Completion Percentage (0.0% – 100.0%)
+              <div class="row-actions" style="margin-top:4px;">
+                <input id="ms-pct-range" type="range" min="0" max="100" step="0.5" value="0" style="flex:1;" />
+                <input id="ms-pct-input" type="number" min="0" max="100" step="0.1" value="0" style="width:95px;" />
+              </div>
+            </label>
+            <div class="row-actions">
+              <button class="btn btn-secondary ms-pct-quick" data-pct="25">25%</button>
+              <button class="btn btn-secondary ms-pct-quick" data-pct="50">50%</button>
+              <button class="btn btn-secondary ms-pct-quick" data-pct="75">75%</button>
+              <button class="btn btn-secondary ms-pct-quick" data-pct="100">100%</button>
+              <button id="btn-save-mission" class="btn btn-primary">Save Mission &amp; %</button>
+            </div>
+            <p class="muted small mt">Note: This sets the save header's mission label and completion % safely without breaking GTA VI's internal story script state. To play a different chapter, switch to one of your checkpoint saves on the right or use GTA VI's in-game <strong>Replay Mission</strong> menu.</p>
+          </div>
+
+          <div class="card">
+            <div class="panel-header">
+              <h3>Your Mission Checkpoints on This PC</h3>
+              <button id="btn-ms-refresh-checkpoints" class="btn btn-secondary">View Cloud Slots</button>
+            </div>
+            <div id="ms-checkpoints-list" class="section-list muted small">Click <strong>View Cloud Slots</strong> to view live Xbox cloud slots.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONEY TAB -->
+      <section id="tab-money" class="tab-panel">
+        <div class="panel-header">
+          <h2>Money (BuckMe, Family Savings &amp; Cash)</h2>
+          <div class="row-actions">
+            <button id="btn-add-100k" class="btn btn-secondary">+$100k Checking</button>
+            <button id="btn-add-500k" class="btn btn-secondary">+$500k Checking</button>
+            <button id="btn-max-money" class="btn btn-primary">Max All Spendable</button>
+          </div>
+        </div>
+        <div id="money-content" class="grid-2">
+          <div class="card muted">Load a save first to edit money.</div>
+        </div>
+        <div class="row-actions mt">
+          <button id="btn-save-money" class="btn btn-primary">Save Money Edits</button>
+        </div>
+      </section>
+
+      <!-- AMMO TAB -->
+      <section id="tab-ammo" class="tab-panel">
+        <div class="panel-header">
+          <h2>Ammu-Nation Studio</h2>
+          <button id="btn-refill-ammo" class="btn btn-primary">Refill All Ammo to Full Load</button>
+        </div>
+        <div id="locker" class="studio"></div><h3>Save inventory</h3><div id="ammo-content" class="grid-2">
+          <div class="card muted">Load a save first to edit ammo.</div>
+        </div>
+        <div class="row-actions mt">
+          <button id="btn-save-ammo" class="btn btn-primary">Save Custom Ammo</button>
+        </div>
+      </section>
+
+      <!-- WORLD TAB -->
+      <section id="tab-world" class="tab-panel">
+        <div class="panel-header">
+          <h2>World, Health, Character Studio</h2>
+          <div class="row-actions">
+            <button class="btn btn-secondary time-preset" data-h="6" data-m="0">Dawn (06:00)</button>
+            <button class="btn btn-secondary time-preset" data-h="12" data-m="0">Noon (12:00)</button>
+            <button class="btn btn-secondary time-preset" data-h="18" data-m="30">Golden Hour (18:30)</button>
+            <button class="btn btn-secondary time-preset" data-h="0" data-m="0">Midnight (00:00)</button>
+          </div>
+        </div>
+        <div class="subtab-bar" id="world-subtabs">
+          <button type="button" class="subtab-btn active" data-wtab="world">🌍 World &amp; Time</button>
+          <button type="button" class="subtab-btn" data-wtab="health">❤️ Health &amp; Armour</button>
+          <button type="button" class="subtab-btn" data-wtab="lucia">👩 Lucia</button>
+          <button type="button" class="subtab-btn" data-wtab="jason">👨 Jason</button>
+        </div>
+        <div class="card studio-note">Time and supported character settings are editable. Weather and wanted-level changes are not verified.</div><div id="world-content">
+          <div class="card muted">Load a save first to edit world, health, Character Studio.</div>
+        </div>
+        <div class="row-actions mt">
+          <button id="btn-save-world" class="btn btn-primary">Save All World, Health &amp; Character Edits</button>
+        </div>
+      </section>
+
+      <!-- CHARACTER SKILLS TAB -->
+      <section id="tab-skills" class="tab-panel">
+        <div class="panel-header">
+          <h2>Character Studio</h2>
+          <button id="btn-max-skills" class="btn btn-primary">Max both characters</button>
+        </div>
+        <div id="cast" class="studio"></div><div id="skills-content" class="grid-2">
+          <div class="card muted">Load a save first to edit character skills.</div>
+        </div>
+        <div class="row-actions mt">
+          <button id="btn-save-skills" class="btn btn-primary">Save Skill Edits</button>
+        </div>
+      </section>
+
+      <!-- GARAGE & PLATES TAB -->
+      <section id="tab-outfits" class="tab-panel"><div class="panel-header"><h2>Outfit Manager</h2></div><div id="wardrobe" class="studio"></div></section><section id="tab-garage" class="tab-panel">
+        <div class="panel-header">
+          <h2>Garage Vehicles, License Plates &amp; Armor</h2>
+          <div class="row-actions" style="margin:0;">
+            <button id="btn-bulletproof-all" class="btn btn-primary">🛡️ Bulletproof All Tires &amp; Windows</button>
+            <button id="btn-remove-trackers" class="btn btn-secondary">Remove All Trackers</button>
+          </div>
+        </div>
+        <div class="card midnight" id="midnight-studio">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <div>
+              <h2 style="margin:0;">MIDNIGHT CUSTOMS</h2>
+              <p class="muted" style="margin:2px 0 0;">Live 3D Vehicle Showroom · 314+ Vehicles stream automatically on demand</p>
+            </div>
+            <div class="row-actions" style="margin:0;">
+              <button class="btn btn-secondary" id="mc-random">Random vehicle</button>
+              <button class="btn btn-secondary" id="mc-favourite">Favourite</button>
+              <label class="inline-check" style="margin-left:4px;"><input id="mc-favs" type="checkbox"> Favourites only</label>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:10px;margin-bottom:10px;">
+            <label>Search<input id="mc-search" type="search" placeholder="Name or model hash"></label>
+            <label>Category<select id="mc-category"><option value="">All</option></select></label>
+            <label>Vehicle<select id="mc-vehicle"></select></label>
+            <label>Configuration<select id="model-config"><option value="">Default / stock</option></select></label>
+          </div>
+
+          <div style="position:relative;background:#0b1420;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px;margin-bottom:12px;">
+            <canvas id="showroom-canvas" width="720" height="360" style="width:100%;max-width:100%;height:360px;display:block;border-radius:12px;touch-action:none" aria-label="Interactive textured vehicle preview"></canvas>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <div style="min-width:220px;flex:1;">
+                <p id="model-status" role="status" style="margin:0;font-size:.9rem;">Select any vehicle to stream its 3D model live.</p>
+                <p id="mc-info" role="status" class="muted small" style="margin:2px 0 0;"></p>
+              </div>
+              <div class="row-actions" style="margin:0;">
+                <select id="mc-garage-loc" aria-label="Target garage" style="width:auto;padding:6px 10px;">
+                  <option value="Vice Beach Safehouse">Vice Beach Safehouse</option>
+                  <option value="Downtown Garage">Downtown Garage</option>
+                  <option value="Port Gellhorn Lockup">Port Gellhorn Lockup</option>
+                  <option value="Leonida Keys Boathouse">Leonida Keys Boathouse</option>
+                </select>
+                <button id="btn-mc-add-garage" class="btn btn-primary" type="button">＋ Add to Garage</button>
+                <button id="model-reset" class="btn btn-secondary">Reset camera</button>
+                <button id="mc-full" class="btn btn-secondary">Fullscreen</button>
+                <button id="model-photo" class="btn btn-secondary">Save photo</button>
+                <button id="model-retry" class="btn btn-secondary">Retry</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="vehicle-download" hidden style="margin-bottom:10px;">
+            <div><strong id="download-title">Car model</strong><small id="download-note" role="status"></small></div>
+            <button id="download-car" class="btn btn-primary" type="button">Download model</button>
+            <a class="btn btn-secondary" id="download-packs" href="https://www.leonidapedia.wiki/downloads/3d-models" target="_blank" rel="noopener noreferrer">Download packs ↗</a>
+          </div>
+
+          <details style="margin-top:6px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 14px;">
+            <summary style="cursor:pointer;font-weight:600;">Paint, Camera &amp; Local Design Presets</summary>
+            <div class="grid-2" style="margin-top:10px;"><label hidden>Body style<select id="showroom-shape"><option value="coupe">Sports coupe</option><option value="sedan">Sedan</option><option value="suv">SUV</option></select></label><label>Preview material<select id="model-material"><option value="">Select a material</option></select></label><label>Material tint (preview only)<input type="color" id="showroom-paint" value="#2864be"></label><label>Rotate<input id="showroom-rotate" type="range" min="0" max="360" value="37"></label><label>Zoom<input id="showroom-zoom" type="range" min="0.5" max="1.5" step="0.05" value="1"></label><label>Material finish (preview only)<select id="mc-finish"><option>Metallic</option><option>Matte</option><option>Chrome</option><option>Pearlescent</option></select></label><label>Plate<input id="mc-plate" maxlength="8" value="DAMO VI"></label><label>Secondary paint (preset only)<input id="mc-secondary" type="color" value="#111111"></label><label>Interior colour (preset only)<input id="mc-interior" type="color" value="#222222"></label><label>Wheel colour (preset only)<input id="mc-wheel" type="color" value="#aaaaaa"></label><label>Neon colour (preset only)<input id="mc-neon" type="color" value="#0088ff"></label><label>Livery notes<input id="mc-livery" maxlength="100"></label><label>Wheel / tyre notes<input id="mc-tyres" maxlength="100"></label></div>
+            <div id="mc-extras" class="grid-2"></div>
+            <div class="row-actions"><button id="mc-save" class="btn btn-primary">Save design preset</button><button id="mc-undo" class="btn btn-secondary">Undo</button><button id="mc-redo" class="btn btn-secondary">Redo</button></div>
+            <label>Saved designs<select id="mc-presets"></select></label>
+            <div class="row-actions"><button id="mc-load" class="btn btn-secondary">Load design</button><button id="mc-copy" class="btn btn-secondary">Duplicate design</button><button id="mc-remove" class="btn btn-secondary">Remove design</button></div>
+            <p id="mc-status" role="status"></p>
+          </details>
+
+          <details style="margin-top:8px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 14px;">
+            <summary style="cursor:pointer;font-weight:600;">Offline Library, Custom GLB Import &amp; Diagnostics</summary>
+            <div style="margin-top:10px;">
+              <div class="grid-2"><label>Model availability filter<select id="mc-availability"><option value="">All vehicles</option><option value="local">Installed</option><option value="stock">Stock reference</option><option value="body">Body only</option><option value="missing">Missing link</option></select></label><label>Import custom .GLB for selected vehicle<input id="model-file" type="file" accept=".glb"></label></div>
+              <p id="mc-coverage" class="muted small"></p>
+              <section class="car-batch" aria-label="Download vehicle library" style="margin:8px 0;">
+                <div class="row-actions"><button type="button" class="btn btn-primary" id="download-all" disabled>Download all for offline use</button>
+                <button id="stop-all" type="button" class="btn btn-secondary" hidden>Stop</button>
+                <label class="inline-check"><input type="checkbox" id="all-variants"> Include every configuration</label></div>
+                <small id="batch-size">Reading model catalogue…</small>
+                <progress id="batch-progress" aria-label="Model downloads" hidden></progress>
+                <div id="batch-status" role="status"></div><details id="batch-errors" hidden><summary>Unavailable downloads</summary><pre id="batch-list"></pre></details>
+              </section>
+              <div class="row-actions">
+                <button id="model-remove" class="btn btn-secondary">Clear cached model</button>
+                <button id="mc-report" class="btn btn-secondary">Export coverage report</button>
+                <button id="model-diagnostics" class="btn btn-secondary">Copy viewer diagnostics</button>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div id="garage-content" class="grid-2">
+          <div class="card muted">Load a save first to edit parked vehicles.</div>
+        </div>
+        <div class="row-actions mt">
+          <button id="btn-save-garage" class="btn btn-primary">Save Garage Edits</button>
+        </div>
+      </section>
+
+      <!-- STATS TAB -->
+      <section id="tab-stats" class="tab-panel">
+        <div class="panel-header">
+          <h2>Player Stats</h2>
+          <input id="stats-search" type="search" placeholder="Filter by stat name, ID, or character..." />
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>ID</th><th>Stat Name</th><th>Owner</th><th>Value</th></tr>
+            </thead>
+            <tbody id="stats-tbody">
+              <tr><td colspan="4" class="muted">Load a save first.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="row-actions mt">
+          <button id="btn-save-stats" class="btn btn-primary">Save Stat Changes</button>
+        </div>
+      </section>
+
+      <!-- SAVE DATA BROWSER TAB -->
+      <section id="tab-browser" class="tab-panel">
+        <h2>Raw Save Data Browser</h2>
+        <div class="grid-browser">
+          <div class="card">
+            <h3>JSAV Sections</h3>
+            <div id="section-list" class="section-list muted">Load a save first.</div>
+          </div>
+          <div class="card">
+            <h3 id="section-viewer-title">Select a section</h3>
+            <pre id="section-json" class="json-view">{}</pre>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h3>Inline Scalar Patcher</h3>
+          <p class="muted small">Advanced: change one existing JSON scalar in a section. Use a backup and verify the edited save before sending it to Xbox.</p>
+          <div class="grid-3">
+            <label>Section Hex<input id="raw-section" type="text" placeholder="0xe528fe31" /></label>
+            <label>JSON Path (comma-separated)<input id="raw-path" type="text" placeholder="$0x7a47cb05,$0xe528fe31,$0x0834e1d0" /></label>
+            <label>New Scalar Value<input id="raw-value" type="text" placeholder="250.0 or true" /></label>
+          </div>
+          <button id="btn-raw-patch" class="btn btn-primary">Apply Raw Patch</button>
+        </div>
+
+        <div class="card mt" id="story-cheats-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Story Cheats</h3>
+              <p class="muted small">Edit the known story-cheat flags stored in this save. The available list depends on the save's sections and game version; this does not guarantee every cheat will be accepted in-game.</p>
+            </div>
+            <span class="pill pill-tag">Save-specific</span>
+          </div>
+          <label class="inline-check">
+            <input id="dm-pre-story" type="checkbox" disabled />
+            Allow cheats before the story is complete
+          </label>
+          <div id="dm-cheats-grid" class="grid-2 mt">
+            <div class="muted small">Load a save first.</div>
+          </div>
+          <div class="row-actions mt">
+            <button id="btn-cheats-unlock-all" class="btn btn-boost" disabled>Unlock All Listed Cheats</button>
+            <button id="btn-cheats-save" class="btn btn-primary" disabled>Save Selected Cheat Settings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVE & SEND TAB -->
+      <section id="tab-saveandSend" class="tab-panel">
+        <h2>🚀 Save &amp; Send to Xbox Series X|S</h2>
+        <div id="send-summary-card" class="card" style="margin-bottom:16px;">
+          <div class="muted">Load and edit a save first to prepare it for Xbox.</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Save Ready Package to PC</h3>
+            <p class="muted small">Re-encrypts your edited save into Xbox <code>Save Game Data</code> + <code>Save Game Header</code> + <code>.zip</code> inside your Ready-to-Send folder.</p>
+            <div class="row-actions">
+              <button id="btn-save-disk" class="btn btn-primary" disabled>💾 Save Ready Package</button>
+              <button id="btn-open-outbox" class="btn btn-secondary" disabled>Open Folder</button>
+            </div>
+            <div id="send-disk-result" class="muted small mt"></div>
+          </div>
+
+          <div class="card">
+            <h3>2. Send Directly to Xbox Cloud</h3>
+            <p class="muted small">Uploads the re-encrypted save directly to Xbox Connected Storage (requires Xbox Cloud download manifest &amp; keys loaded).</p>
+            <div class="row-actions">
+              <button id="btn-send-cloud-now" class="btn btn-boost" disabled>☁ Send to Xbox Cloud</button>
+            </div>
+            <div id="send-cloud-result" class="muted small mt"></div>
+          </div>
+
+          <div class="card">
+            <h3>3. Download Xbox ZIP</h3>
+            <p class="muted small">Downloads the re-encrypted Xbox Connected Storage <code>.zip</code> directly in your browser (or raw <code>.jsav</code> if no keys are loaded).</p>
+            <div class="row-actions">
+              <button id="btn-send-download" class="btn btn-secondary" disabled>📦 Download Ready ZIP</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <h3>Before You Play on Your Xbox Series X|S</h3>
+          <ol class="muted small" style="margin:6px 0 0; padding-left:18px; line-height:1.65;">
+            <li><strong>Close GTA VI completely</strong> on your Xbox before syncing or sending your edited save back.</li>
+            <li>Make sure the <strong>Xbox App is open</strong> on your PC and signed into the same Xbox account you play GTA VI on.</li>
+            <li>Launch GTA VI on your Xbox, wait for cloud sync to finish, load your edited save slot from <strong>Load Game</strong> (or <strong>Continue</strong> for Autosave), and save once in-game to lock in your edits.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- BACKUPS TAB -->
+      <section id="tab-backups" class="tab-panel">
+        <div class="panel-header">
+          <h2>Save Recovery</h2><button class="btn btn-secondary" id="verify-backups">Verify backup integrity</button><span id="verify-result" role="status"></span>
+          <button id="btn-restore-original" class="btn btn-danger" disabled>Restore Original Save</button>
+        </div>
+        <div class="card">
+          <h3>Compare verified backups</h3>
+          <p class="muted">Read-only byte comparison. Differences do not identify individual gameplay changes.</p>
+          <label>First snapshot <select id="compare-first"></select></label>
+          <label>Second snapshot <select id="compare-second"></select></label>
+          <button class="btn btn-secondary" id="compare-run" disabled>Compare snapshots</button>
+          <p id="compare-result" role="status"></p>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Time (UTC)</th><th>Slot</th><th>Label</th><th>Size</th><th>SHA-256</th></tr>
+            </thead>
+            <tbody id="backups-tbody">
+              <tr><td colspan="5" class="muted">No backups yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    <section id="tab-dashboard" class="tab-panel expanded-panel active"><div class="panel-header"><h2>Command Centre</h2></div><div id="expanded-dashboard"></div></section><section id="tab-properties" class="tab-panel expanded-panel"><div class="panel-header"><h2>Property Manager</h2></div><div id="expanded-properties"></div></section><section id="tab-map" class="tab-panel expanded-panel"><div class="panel-header"><h2>Collectibles Tracker</h2></div><div id="tracker" class="studio"></div><details><summary>Personal map notes</summary><div id="expanded-map"></div></details></section><section id="tab-progress" class="tab-panel expanded-panel"><div class="panel-header"><h2>Achievements &amp; Progress</h2></div><div id="expanded-progress"></div></section><section id="tab-profiles" class="tab-panel expanded-panel"><div class="panel-header"><h2>Save Profiles &amp; Presets</h2></div><div id="expanded-profiles"></div></section><section id="tab-activity" class="tab-panel expanded-panel"><div class="panel-header"><h2>Activity Log</h2></div><div id="expanded-activity"></div></section><section id="tab-lab" class="tab-panel expanded-panel"><div class="panel-header"><h2>Experimental Lab</h2></div><div id="expanded-lab"></div></section><section class="tab-panel" id="tab-diagnostics"><div class="panel-header"><h2>Advanced Diagnostics</h2></div>
+<div id="checks" class="studio"><p>Read-only checks for this installation. Xbox status reflects the last request in this tab. Running checks does not sign in.</p>
+<div class="tools"><button class="btn btn-primary" id="run-checks">Run checks</button><button class="btn btn-secondary" id="save-checks" disabled>Export report</button></div>
+<div class="sheet" id="check-results" role="status">Ready to check local files and browser support.</div>
+<h3>Session events</h3><div id="session-log"></div><small>Reports omit account names, paths, save contents and error messages.</small></div></section><section id="tab-settings" class="tab-panel expanded-panel"><div class="panel-header"><h2>Settings &amp; Help</h2></div><div id="expanded-settings"></div><div class="card"><h3>Credits</h3>Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>)<p>Modified edition. Unofficial and unsupported by NotHGM. See NOTICE, CREDITS.md and web/art/CREDITS.md.</p></div></section></main>
+  </div>
+
+  <div id="premium-code-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="border-color: rgba(251, 191, 36, 0.7);">
+      <h3>🔒 Premium Lab Locked</h3>
+      <p class="muted small" style="margin:6px 0 14px;">Enter your 24-hour premium code here. Once activated, the 24-hour timer runs continuously in the background; re-enter your code whenever you reopen the program.</p>
+      <label>Premium Code
+        <input id="premium-code-input" type="password" placeholder="Enter your premium code here..." autocomplete="off" />
+      </label>
+      <div id="premium-code-error" class="small" style="color:#ff8b8f; min-height:18px; margin-bottom:8px;"></div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button id="modal-premium-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="modal-premium-unlock" class="btn btn-gold">🔓 Unlock Premium</button>
+      </div>
+    </div>
+  </div>
+
+  <footer style="padding:10px 22px; font-size:12px; color:#8ea8cf; border-top:1px solid #233a66; background:#0b1528; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <span><strong>Damo's Game Save Editor</strong> — VICE EDITION · GTA VI / XBOX SERIES X|S</span>
+    <span>GPL-3.0 integration · see LICENSE and NOTICE</span>
+  <span>Modified edition. Unofficial and unsupported by NotHGM. Based on Save Garage by NotHGM (<a href="https://github.com/NotHGM/save-garage">https://github.com/NotHGM/save-garage</a>)</span></footer>
+
+  <script src="/app.js?v=vice30"></script>
+  <script type="module" src="/viewer-bootstrap.js?v=vice301"></script>
+<script src="/midnight.js?v=vice301"></script>
+<script src="/expanded.js?v=vice30"></script><script type="module" src="/studio.js"></script></body>
+</html>

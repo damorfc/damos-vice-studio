@@ -1,0 +1,72 @@
+[
+  {
+    "id": "models-animals",
+    "filename": "gta6-models-animals.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-animals-630f2c03bd.zip",
+    "bytes": 577851170,
+    "sha256": "b3231272dd146032c48e0ea35b900588ca9c7062de9347331d9d31ffa4dfb1f2"
+  },
+  {
+    "id": "models-characters",
+    "filename": "gta6-models-characters.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-characters-0d26305ec3.zip",
+    "bytes": 102065689,
+    "sha256": "aa4dfd889d86e5d423ac099162546375449e9e9365146edf53eabf920f8cbf75"
+  },
+  {
+    "id": "models-vehicles-aircraft",
+    "filename": "gta6-models-vehicles-aircraft.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-vehicles-aircraft-866d241646.zip",
+    "bytes": 59885640,
+    "sha256": "02bbd64ef8dfa56bb36322911c83bdd05cee4131c6a8c25a601d652e7c8d0aab"
+  },
+  {
+    "id": "models-vehicles-bikes",
+    "filename": "gta6-models-vehicles-bikes.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-vehicles-bikes-e517431d8f.zip",
+    "bytes": 71045306,
+    "sha256": "16aa8906563d43ee4be4a6af4392d757011e5afc77d4e9088d29efc7d324e1be"
+  },
+  {
+    "id": "models-vehicles-cars",
+    "filename": "gta6-models-vehicles-cars.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-vehicles-cars-0d10b4ef88.zip",
+    "bytes": 636219615,
+    "sha256": "c485d3a9dc37e79c8b22c5674c48f02105b47b9ae1b810257cb2419389442631"
+  },
+  {
+    "id": "models-vehicles-not-in-the-menu",
+    "filename": "gta6-models-vehicles-not-in-the-menu.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-vehicles-not-in-the-menu-7c755b76cc.zip",
+    "bytes": 89738906,
+    "sha256": "a65b49c6fa672937984af238bd2c4d721f2022ff8e5323819130b4b17a273eb9"
+  },
+  {
+    "id": "models-vehicles-service",
+    "filename": "gta6-models-vehicles-service.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-vehicles-service-9a5e5ce15e.zip",
+    "bytes": 202932782,
+    "sha256": "9b4231332deb1207cb2cd807e577d8dbfb66428930a497047796d32ef7164de5"
+  },
+  {
+    "id": "models-vehicles-standout",
+    "filename": "gta6-models-vehicles-standout.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-vehicles-standout-d5107daf75.zip",
+    "bytes": 62394256,
+    "sha256": "b69f9fb74beadc6ca16fad41936dd0e55ab4dc7050c30519fcd54190e9ce9270"
+  },
+  {
+    "id": "models-vehicles-watercraft",
+    "filename": "gta6-models-vehicles-watercraft.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-vehicles-watercraft-478cc83274.zip",
+    "bytes": 93953208,
+    "sha256": "f3b44928b95206d3a2378a350dfb2523f74b760ec3790c0cd79f58f9eeaf7db1"
+  },
+  {
+    "id": "models-weapons",
+    "filename": "gta6-models-weapons.zip",
+    "url": "https://leonidapedia.wiki/media/downloads/models/models-weapons-f534b5e073.zip",
+    "bytes": 74705932,
+    "sha256": "c73cf3d2489be6978679c6ae1f4d28a626addb207f26cddc0a20bfd0c5083f65"
+  }
+]

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#26172f"/>
+      <stop offset="55%" stop-color="#a34080"/>
+      <stop offset="100%" stop-color="#f5a17e"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="60%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#c026d3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="44" cy="22" r="12" fill="url(#sun)" opacity="0.9"/>
+  <rect x="31" y="25" width="26" height="2" fill="#a34080" opacity="0.5"/>
+  <rect x="31" y="29" width="26" height="2" fill="#a34080" opacity="0.65"/>
+  <text x="10" y="47" font-family="Segoe UI, Arial Black, sans-serif" font-weight="900" font-size="31" fill="#ffffff" letter-spacing="-1">VI</text>
+</svg>
